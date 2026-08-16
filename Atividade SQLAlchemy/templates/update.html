@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Editar Milkshake</title>
+</head>
+<body>
+    <h1>Editar Milkshake: {{ milkshake.nome }}</h1>
+    <form action="{{ url_for('update_milk', uid=milkshake.uid) }}" method="POST">
+        <label>Nome:</label><br>
+        <input type="text" name="nome" value="{{ milkshake.nome }}" required><br><br>
+
+        <label>Sabor:</label><br>
+        <input type="text" name="sabor" value="{{ milkshake.sabor }}" required><br><br>
+
+        <label>Cobertura:</label><br>
+        <input type="text" name="cobertura" value="{{ milkshake.cobertura }}"><br><br>
+
+        <label>Confeitos:</label><br>
+        <input type="text" name="confeitos" value="{{ milkshake.confeitos }}"><br><br>
+
+        <label>Tamanho:</label><br>
+        <input type="text" name="tamanho" value="{{ milkshake.tamanho }}" required><br><br>
+
+        <label>Preço:</label><br>
+        <input type="number" step="0.01" name="preco" value="{{ milkshake.preco }}" required><br><br>
+
+        <button type="submit">Atualizar Milkshake</button>
+        <a href="{{ url_for('home') }}">Cancelar</a>
+    </form>
+</body>
+</html>

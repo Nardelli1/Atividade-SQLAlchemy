@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Gerenciador de Milkshakes</title>
+</head>
+<body>
+    <h1>Lista de Milkshakes</h1>
+    <a href="{{ url_for('insert_milk') }}">Adicionar Novo Milkshake</a>
+    <hr>
+    
+    <table border="1" cellpadding="5">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Nome</th>
+                <th>Sabor</th>
+                <th>Cobertura</th>
+                <th>Confeitos</th>
+                <th>Tamanho</th>
+                <th>Preço (R$)</th>
+                <th>Ações</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for m in milkshakes %}
+            <tr>
+                <td>{{ m.uid }}</td>
+                <td>{{ m.nome }}</td>
+                <td>{{ m.sabor }}</td>
+                <td>{{ m.cobertura }}</td>
+                <td>{{ m.confeitos }}</td>
+                <td>{{ m.tamanho }}</td>
+                <td>{{ m.preco }}</td>
+                <td>
+                    <a href="{{ url_for('update_milk', uid=m.uid) }}">Editar</a> | 
+                    <a href="{{ url_for('delete_milk', uid=m.uid) }}" onclick="return confirm('Tem certeza que deseja excluir?');">Excluir</a>
+                </td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="8">Nenhum milkshake cadastrado ainda.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</body>
+</html>
